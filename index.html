@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARO CAFFÈ | Premium Dining & Coffee in Shamshabad, Hyderabad</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="ARO CAFFÈ in Madhura Nagar, Shamshabad. Experience the best coffee near Hyderabad airport, gourmet burgers, artisan pizzas, and premium dining.">
+    <meta name="keywords" content="Hyderabad café, Shamshabad café, best coffee near airport, premium dining Shamshabad, ARO CAFFÈ, coffee Shamshabad, burgers Hyderabad">
+    <meta name="author" content="ARO CAFFÈ">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="ARO CAFFÈ | Bold Brews. Bigger Bites.">
+    <meta property="og:description" content="Artisanal coffee and gourmet bites in the heart of Shamshabad. Your urban sanctuary near RGIA airport.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#121212] text-white selection:bg-[#D4AF37] selection:text-black overflow-x-hidden transition-colors duration-500">
+
+    <!-- Audio Element -->
+    <audio id="cafe-audio" loop>
+        <source src="https://v3b.fal.media/files/b/0a8f9d61/bFEXbsgEONs6KJwg2mnSR_output.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-serif tracking-widest text-[#D4AF37] flex items-center gap-2">
+                ARO CAFFÈ
+            </a>
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest font-medium">
+                <a href="#about" class="hover:text-[#D4AF37] transition-colors">Story</a>
+                <a href="#menu" class="hover:text-[#D4AF37] transition-colors">Menu</a>
+                <a href="#gallery" class="hover:text-[#D4AF37] transition-colors">Gallery</a>
+                <a href="#location" class="hover:text-[#D4AF37] transition-colors">Find Us</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="p-2 text-gray-400 hover:text-[#D4AF37] transition-colors">
+                    <i data-lucide="moon"></i>
+                </button>
+                <a href="#menu" class="hidden md:block bg-[#D4AF37] text-black px-6 py-2 rounded-full font-bold text-xs uppercase tracking-tighter hover:bg-white transition-all">
+                    Explore Menu
+                </a>
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-[60] hidden flex-col items-center justify-center gap-8 text-2xl font-serif">
+        <a href="#about" class="mobile-link text-white hover:text-[#D4AF37]">Story</a>
+        <a href="#menu" class="mobile-link text-white hover:text-[#D4AF37]">Menu</a>
+        <a href="#gallery" class="mobile-link text-white hover:text-[#D4AF37]">Gallery</a>
+        <a href="#location" class="mobile-link text-white hover:text-[#D4AF37]">Location</a>
+        <button id="close-menu" class="mt-8 text-[#D4AF37]"><i data-lucide="x-circle" class="w-10 h-10"></i></button>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://r2-bucket.flowith.net/f/e63787ae34b56a9a/espresso_pour_cinematic_photography_index_0%404096x2286.jpeg" 
+                 class="w-full h-full object-cover brightness-[0.4]" alt="Cinematic Coffee Pour">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#121212]"></div>
+        </div>
+        
+        <!-- Animated Coffee Steam -->
+        <div class="absolute bottom-0 left-0 w-full h-full pointer-events-none opacity-30 z-[5]">
+            <div class="steam-wrap">
+                <div class="steam-one"></div>
+                <div class="steam-two"></div>
+                <div class="steam-three"></div>
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+            <div class="max-w-2xl" id="hero-content">
+                <span class="text-[#D4AF37] uppercase tracking-[0.3em] text-sm mb-4 block">Elevate Every Sip</span>
+                <h1 class="text-6xl md:text-8xl font-serif leading-tight mb-6">Sip. Bite. <br><span class="italic text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-[#6F4E37]">Repeat.</span></h1>
+                <p class="text-gray-300 text-lg md:text-xl mb-10 font-light max-w-lg leading-relaxed">
+                    Experience bold flavors at ARO CAFFÈ. Artisanal brews and gourmet bites in a sanctuary designed for the modern ritual.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#menu" class="bg-[#6F4E37] hover:bg-[#D4AF37] text-white px-10 py-4 rounded-sm transition-all font-semibold tracking-wider">VIEW MENU</a>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Madhura+Nagar,+Shamshabad,+Hyderabad,+Telangana+501218" target="_blank" class="border border-white/30 hover:bg-white hover:text-black px-10 py-4 rounded-sm transition-all font-semibold tracking-wider backdrop-blur-sm">GET DIRECTIONS</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-[#000000] relative overflow-hidden section-reveal">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-serif mb-8 text-[#D4AF37]">Where Flavor Meets Vibe</h2>
+                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                    ARO CAFFÈ is a cozy urban café in Madhura Nagar, Shamshabad, offering handcrafted coffee, indulgent milkshakes, juicy burgers, cheesy pizzas, creamy pastas, and signature combo meals.
+                </p>
+                <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                    Whether it's a quick espresso before a flight from RGIA or a slow date-night dinner, our space is designed to be the perfect backdrop for your stories.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="border-l-2 border-[#D4AF37] pl-4">
+                        <div class="text-2xl font-serif">8:00 AM</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-widest">Opening Ritual</div>
+                    </div>
+                    <div class="border-l-2 border-[#D4AF37] pl-4">
+                        <div class="text-2xl font-serif">11:30 PM</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-widest">Last Pour</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="aspect-[4/5] rounded-sm overflow-hidden border border-white/10 shadow-2xl">
+                    <img src="https://r2-bucket.flowith.net/f/4a3091046b7f91f3/modern_urban_cafe_interior_index_3%404096x2286.jpeg" 
+                         class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 scale-105" alt="Cafe Interior">
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-[#6F4E37] p-8 hidden lg:block border border-white/10 glass-card">
+                    <p class="italic text-xl font-serif">"The perfect urban pause in Shamshabad."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section id="menu" class="py-24 px-6 bg-[#121212] section-reveal">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif mb-4">Artisanal Repertoire</h2>
+                <div class="w-24 h-1 bg-[#D4AF37] mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
+                <!-- Injected via script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Combo Specials -->
+    <section class="py-24 bg-[#0a0a0a] border-y border-white/5 section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <span class="text-[#D4AF37] uppercase tracking-widest text-sm mb-2 block">Curated Pairings</span>
+                    <h2 class="text-4xl font-serif">Signature Combos</h2>
+                </div>
+                <p class="text-gray-500 md:max-w-xs text-sm mt-4 md:mt-0">
+                    Maximum flavor, exceptional value. Designed for the traveler and the local alike.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6" id="combo-grid">
+                <!-- Injected via script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Masonry Gallery -->
+    <section id="gallery" class="py-24 bg-[#000000] section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif">Instagram Aesthetic</h2>
+                <p class="text-gray-500 mt-2">Tag your moments @AROCAFFE.HYD</p>
+            </div>
+            <div class="masonry-grid" id="gallery-masonry">
+                <!-- Injected via script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact -->
+    <section id="location" class="py-24 bg-[#121212] relative section-reveal">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12">
+            <div>
+                <h2 class="text-4xl font-serif mb-8">Locate the Aroma</h2>
+                <div class="space-y-6 mb-10">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-[#D4AF37]">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 font-semibold">Address</p>
+                            <p class="text-gray-400">Madhura Nagar, Shamshabad, Hyderabad, Telangana 501218</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-[#D4AF37]">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 font-semibold">Contact</p>
+                            <p class="text-gray-400">Call: +91 [INSERT_PHONE_HERE]</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://wa.me/91[INSERT_PHONE_HERE]" target="_blank" class="flex items-center gap-3 bg-[#25D366] text-white px-8 py-3 rounded-full font-bold hover:scale-105 transition-all shadow-lg shadow-green-500/20">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> Order via WhatsApp
+                    </a>
+                    <a href="https://instagram.com/[INSERT_HANDLE_HERE]" target="_blank" class="flex items-center gap-3 bg-white text-black px-8 py-3 rounded-full font-bold hover:scale-105 transition-all">
+                        <i data-lucide="instagram" class="w-5 h-5"></i> Follow Instagram
+                    </a>
+                </div>
+            </div>
+            
+            <div class="h-[450px] bg-white/5 rounded-sm overflow-hidden border border-white/10 shadow-2xl relative">
+                <!-- Dynamic map pointing to Shamshabad location -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3810.228913961195!2d78.39766627589998!3d17.252084583609827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbb98404a3f4c9%3A0x6b772c72b2584e03!2sMadhura%20Nagar%2C%20Shamshabad%2C%20Hyderabad%2C%20Telangana%20501218!5e0!3m2!1sen!2sin!4v1708682860000!5m2!1sen!2sin" 
+                    width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(90%);" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-white/5 bg-black text-center">
+        <div class="max-w-7xl mx-auto px-6">
+            <h3 class="text-4xl font-serif mb-2 tracking-widest text-[#D4AF37]">ARO CAFFÈ</h3>
+            <p class="text-gray-500 uppercase tracking-[0.4em] text-[10px] mb-12">Bold Brews. Bigger Bites.</p>
+            
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="#" class="text-gray-400 hover:text-[#D4AF37] transition-all transform hover:scale-125"><i data-lucide="facebook"></i></a>
+                <a href="https://instagram.com/[INSERT_HANDLE_HERE]" class="text-gray-400 hover:text-[#D4AF37] transition-all transform hover:scale-125"><i data-lucide="instagram"></i></a>
+                <a href="https://wa.me/91[INSERT_PHONE_HERE]" class="text-gray-400 hover:text-[#D4AF37] transition-all transform hover:scale-125"><i data-lucide="message-circle"></i></a>
+            </div>
+            
+            <p class="text-gray-600 text-xs tracking-widest uppercase">© 2026 ARO CAFFÈ HYDERABAD. Premium Urban Dining.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-4 z-[70]">
+        <button id="music-toggle" class="w-12 h-12 bg-[#6F4E37]/80 backdrop-blur-md text-white rounded-full flex items-center justify-center border border-white/10 shadow-xl hover:bg-[#D4AF37] transition-all group">
+            <i data-lucide="music" class="w-5 h-5"></i>
+            <span class="absolute right-14 bg-black/80 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Jazz Ambience</span>
+        </button>
+        <a href="tel:+91[INSERT_PHONE_HERE]" class="w-14 h-14 bg-[#D4AF37] text-black rounded-full flex items-center justify-center shadow-2xl animate-pulse">
+            <i data-lucide="phone-forwarded"></i>
+        </a>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
